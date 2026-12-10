@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Dependency policy for repositories the Boiler serves: the Station's tools in .boiler/station.toml, kept in step with the same tools elsewhere in the repository.",
+  "mise": {
+    "managerFilePatterns": ["/(^|/)\\.boiler/station\\.toml$/"]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "just installed in CI from its PyPI build, as in `uvx --from rust-just==1.59.0 just smoke`",
+      "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["rust-just==(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "rust-just",
+      "datasourceTemplate": "pypi"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The Station's Go moves with the go directive, so a go.mod bump never meets a Station still on the old toolchain",
+      "matchManagers": ["gomod", "mise"],
+      "matchDepNames": ["go"],
+      "groupName": "go toolchain"
+    },
+    {
+      "description": "The Station's Node moves with setup-node and the node image",
+      "matchManagers": ["mise", "github-actions", "dockerfile", "devcontainer"],
+      "matchDepNames": ["node"],
+      "groupName": "node"
+    },
+    {
+      "description": "The Station's uv moves with setup-uv and the uv image",
+      "matchPackageNames": ["astral-sh/uv", "ghcr.io/astral-sh/uv"],
+      "groupName": "uv"
+    },
+    {
+      "description": "The Station's just moves with the rust-just pins in CI",
+      "matchDepNames": ["just", "rust-just"],
+      "groupName": "just"
+    },
+    {
+      "description": "The Boiler merges these repositories' updates, after its Inspection's verdict and, where a pull request carries boiler:proof, the head's Proof. Renovate's automerge sees only GitHub's checks and could merge before either exists, so it is off for every update type, overriding the automerge rules in regula's default and ecosystem presets; list this preset after them. A repository that extends this preset only to track its Station's tools, and that the Boiler does not merge, can turn automerge back on in its own packageRules, which apply after presets. Labels (boiler:inspect, boiler:merge, boiler:proof) are per-repository choices and stay in each repository's own config.",
+      "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest", "lockFileMaintenance", "rollback", "bump", "replacement"],
+      "automerge": false
+    }
+  ]
+}
