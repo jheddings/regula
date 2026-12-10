@@ -72,6 +72,12 @@ migrates the imports by hand. With the option on, Renovate rewrites the imports
 and tidies `go.mod`, so the PR builds against the new major and a breaking API
 change fails CI where it belongs.
 
+**`golang`** also enables `gomodTidy`. `gomodUpdateImportPaths` runs
+`go mod tidy` only on major updates, so a minor or patch update adds the new
+version's `go.sum` lines and never removes the old ones. Those stale lines pile
+up on `main` and fail any `go mod tidy -diff` check in CI. With the option on,
+every Go update leaves `go.mod` and `go.sum` tidy.
+
 **`python`** labels dev tooling as `dep:ci` and automerges it.
 
 **`boiler`** points the `mise` manager at `.boiler/station.toml`, the Station's
