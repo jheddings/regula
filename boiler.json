@@ -36,6 +36,11 @@
       "description": "The Station's just moves with the rust-just pins in CI",
       "matchDepNames": ["just", "rust-just"],
       "groupName": "just"
+    },
+    {
+      "description": "The Boiler merges these repositories' updates, after its Inspection's verdict and, where a pull request carries boiler:proof, the head's Proof. Renovate's automerge sees only GitHub's checks and could merge before either exists, so it is off for every update type, overriding the automerge rules in regula's default and ecosystem presets; list this preset after them. A repository that extends this preset only to track its Station's tools, and that the Boiler does not merge, can turn automerge back on in its own packageRules, which apply after presets. Labels (boiler:inspect, boiler:merge, boiler:proof) are per-repository choices and stay in each repository's own config.",
+      "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest", "lockFileMaintenance", "rollback", "bump", "replacement"],
+      "automerge": false
     }
   ]
 }

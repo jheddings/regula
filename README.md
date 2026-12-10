@@ -37,7 +37,7 @@ holdback in `python` depends on this.
 | `typescript` | npm projects | Groups `typescript` with the typescript-eslint family |
 | `golang` | Go modules | Groups `golang.org/x/**`; rewrites import paths on major updates |
 | `python` | Python projects | Labels and automerges dev tooling |
-| `boiler` | Repositories the Boiler serves | Tracks `.boiler/station.toml`; moves each Station tool with its other pins |
+| `boiler` | Repositories the Boiler serves | Tracks `.boiler/station.toml`; moves each Station tool with its other pins; turns automerge off |
 
 **`default`** also pins `semanticCommits` to `enabled` rather than leaving it
 at `auto`. Renovate auto-detects the convention by scoring the last 20
@@ -89,6 +89,27 @@ the Boiler's `mise install --locked` refuses after merge. The preset also groups
 each Station tool with the same tool elsewhere in the repository: Go with the
 `go` directive, Node with `setup-node` and the `node` image, uv with `setup-uv`
 and the uv image, and just with `rust-just` pins in workflows.
+
+**`boiler`** also turns automerge off for every update type. The Boiler merges
+these repositories' updates once its Inspection, and a Proof where one is asked
+for, has passed judgement; Renovate's automerge sees only GitHub's checks and
+could merge first. List `boiler` after `default` and any ecosystem preset so
+its rule wins over their automerge rules:
+
+```json
+"extends": [
+    "github>jheddings/regula",
+    "config:recommended",
+    "github>jheddings/regula:golang",
+    "github>jheddings/regula:boiler"
+]
+```
+
+A repository that extends `boiler` only to track its Station's tools can turn
+automerge back on in its own `packageRules`. The Boiler's labels —
+`boiler:inspect`, `boiler:merge`, `boiler:proof` — stay in each repository's
+config: they are per-project choices, and a label added by a preset cannot be
+taken off.
 
 ## Notes
 
