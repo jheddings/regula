@@ -10,7 +10,7 @@ from repositories whose `.github/renovate.json` extends them:
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "enabled": true,
-    "dependencyDashboard": false,
+    "dependencyDashboard": { "enabled": false },
     "extends": [
         "github>jheddings/regula",
         "config:recommended",
