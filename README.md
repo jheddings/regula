@@ -36,7 +36,7 @@ holdback in `python` depends on this.
 | `default` | Every repository | Baseline labels, automerge policy, and range strategy |
 | `typescript` | npm projects | Groups `typescript` with the typescript-eslint family |
 | `golang` | Go modules | Groups `golang.org/x/**`; rewrites import paths on major updates |
-| `python` | Python projects | Labels and automerges dev tooling |
+| `python` | Python projects | Holds back Python runtime major and minor updates |
 | `boiler` | Repositories the Boiler serves | Tracks `.boiler/station.toml`; moves each Station tool with its other pins; turns automerge off |
 
 **`default`** also pins `semanticCommits` to `enabled` rather than leaving it
@@ -78,7 +78,9 @@ version's `go.sum` lines and never removes the old ones. Those stale lines pile
 up on `main` and fail any `go mod tidy -diff` check in CI. With the option on,
 every Go update leaves `go.mod` and `go.sum` tidy.
 
-**`python`** labels dev tooling as `dep:ci` and automerges it.
+**`python`** holds back major and minor updates to the Python runtime; those
+moves are made deliberately. Dev tooling (`ruff`, `pytest` and the like) is
+labelled `dep:ci` and automerged by `default`, so every repository gets it.
 
 **`boiler`** points the `mise` manager at `.boiler/station.toml`, the Station's
 tool declaration. Renovate finds the lock beside it, `.boiler/mise.lock`, and
